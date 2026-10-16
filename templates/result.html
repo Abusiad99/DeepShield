@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis Result - DeepShield</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <div class="brand">
+      <h1>🛡️ DeepShield</h1>
+      <p>File Analysis Result</p>
+    </div>
+
+    <div class="card">
+      <div class="filename-tag">📄 Analyzed file: <strong>{{ filename }}</strong></div>
+
+      {% if predicted_class == 'Normal' %}
+        <div class="result-badge green">✅ Normal Traffic</div>
+      {% else %}
+        <div class="result-badge {{ risk_level }}">🚨 Suspicious activity detected: {{ predicted_class }}</div>
+      {% endif %}
+
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="label">Confidence</div>
+          <div class="value">{{ confidence_percent }}%</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Risk Score</div>
+          <div class="value">{{ risk_score }}/100</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="label" style="font-size:13px;color:var(--muted);margin-bottom:4px;">Risk Level</div>
+        <div class="risk-bar-track">
+          <div class="risk-bar-fill {{ risk_level }}" style="width: {{ risk_score }}%;"></div>
+        </div>
+      </div>
+
+      {% if should_alert %}
+      <div class="alert-banner danger">
+        🚨 Important alert: strong indicators of a cyberattack have been detected. Immediate action and a network review are recommended.
+      </div>
+      {% elif predicted_class != 'Normal' %}
+      <div class="alert-banner warning">
+        ⚠️ Possible {{ predicted_class }} activity detected, but the risk score is below the alert threshold. A manual review of this traffic is recommended.
+      </div>
+      {% else %}
+      <div class="alert-banner safe">
+        ✅ No significant risk indicators were found for this file at this time.
+      </div>
+      {% endif %}
+
+      {% if warnings %}
+      {% for w in warnings %}
+      <div class="alert-banner warning small">⚠️ {{ w }}</div>
+      {% endfor %}
+      {% endif %}
+
+      {% if window_summary %}
+      <div class="window-summary">
+        Flows analyzed: <strong>{{ window_summary.windows_analyzed }}</strong>
+        &middot; classified as attack: <strong>{{ window_summary.attack_windows }}</strong>
+        {% if window_summary.attack_windows %}
+          ({% for cls, count in window_summary.class_counts.items() if count and cls != 'Normal' %}{{ cls }}: {{ count }}{% if not loop.last %}, {% endif %}{% endfor %})
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% if labelled_evaluation %}
+      <div class="window-summary">
+        <strong>Compared with the file's own Label column:</strong>
+        accuracy {{ (labelled_evaluation.accuracy * 100)|round(2) }} %
+        {% if labelled_evaluation.attack_detection_rate is not none %}
+        &middot; attacks detected {{ (labelled_evaluation.attack_detection_rate * 100)|round(2) }} %
+        {% endif %}
+        {% if labelled_evaluation.false_positive_rate is not none %}
+        &middot; benign flows flagged {{ (labelled_evaluation.false_positive_rate * 100)|round(2) }} %
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% if model %}
+      <div class="window-summary">Model {{ model.version }} &middot; attack threshold {{ model.attack_threshold }}
+        &middot; result reliability: <strong>{{ reliability }}</strong></div>
+      {% endif %}
+
+      <div class="actions">
+        <a href="{{ url_for('index') }}" class="btn secondary" style="text-decoration:none;text-align:center;">⬅️ Analyze Another File</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

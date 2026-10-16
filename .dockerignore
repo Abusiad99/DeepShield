@@ -1,0 +1,27 @@
+# Keep secrets, the dataset, local state and tooling out of the Docker
+# build context / image. datasets/, models/, outputs/, logs/, database/ and
+# credentials/ are mounted as volumes by docker-compose.yml instead.
+.env
+.env.*
+!.env.example
+credentials/
+*serviceAccount*.json
+*service-account*.json
+*firebase-credentials*.json
+*firestore-key*.json
+datasets/CIC-IDS-2017/*
+!datasets/CIC-IDS-2017/README.md
+models/checkpoints/
+database/*.db
+logs/
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.gitignore
+.vscode/
+.idea/
+*.zip

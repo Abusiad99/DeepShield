@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepShield - Smart Intrusion Detection System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div id="loading-overlay">
+    <div class="spinner-box">
+      <div class="spinner"></div>
+      <p>Analyzing file... Please wait</p>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="brand">
+      <h1>🛡️ DeepShield</h1>
+      <p>An AI-powered (LSTM) system for detecting intrusions and attack attempts</p>
+    </div>
+
+    <div class="card">
+      <h2>Start Analysis Now</h2>
+      <p class="sub">Upload a network traffic data file (CSV) and the system will analyze it instantly and determine whether it contains an intrusion attempt.</p>
+
+      {% if model_status.state == 'ready' %}
+      <div class="model-status ready">🧠 Trained model <strong>{{ model_status.model_version }}</strong> loaded
+        ({{ model_status.num_features }} flow features, {{ model_status.classes|length }} classes)</div>
+      {% else %}
+      <div class="alert error model-status-missing">
+        ⚠️ <strong>No trained model is available — predictions are disabled.</strong><br>
+        {{ model_status.message }}<br>
+        <span class="hint-inline">{{ model_status.hint }}</span>
+      </div>
+      {% endif %}
+
+      {% if error %}
+      <div class="alert error">⚠️ {{ error }}</div>
+      {% endif %}
+
+      <form id="upload-form" action="{{ url_for('analyze') }}" method="POST" enctype="multipart/form-data">
+        <label class="dropzone" id="dropzone" for="file-input">
+          <div class="icon">📁</div>
+          <div class="main-text">Click here to choose a CSV file</div>
+          <div class="sub-text">or drag and drop the file here</div>
+          <div id="file-name"></div>
+        </label>
+        <input type="file" id="file-input" name="file" accept=".csv" required>
+
+        <button type="submit" class="btn" id="analyze-btn">🔍 Analyze File</button>
+      </form>
+
+      <p class="hint">Accepts CIC-IDS-2017 / CICFlowMeter flow CSVs (comma, semicolon or tab separated, max {{ config_max_mb }} MB)</p>
+    </div>
+  </div>
+
+  <script>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('file-input');
+    const fileNameEl = document.getElementById('file-name');
+    const form = document.getElementById('upload-form');
+    const overlay = document.getElementById('loading-overlay');
+    const analyzeBtn = document.getElementById('analyze-btn');
+
+    function showFileName(file) {
+      if (file) {
+        fileNameEl.textContent = '✅ Selected file: ' + file.name;
+        fileNameEl.style.display = 'block';
+      }
+    }
+
+    fileInput.addEventListener('change', () => {
+      showFileName(fileInput.files[0]);
+    });
+
+    ['dragover', 'dragenter'].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+      });
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        fileInput.files = files;
+        showFileName(files[0]);
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      if (!fileInput.files || fileInput.files.length === 0) {
+        e.preventDefault();
+        alert('Please choose a CSV file first');
+        return;
+      }
+      overlay.classList.add('show');
+      analyzeBtn.disabled = true;
+      analyzeBtn.textContent = 'Analyzing...';
+    });
+
+    // When the user comes back with the browser's Back button, the page can
+    // be restored from cache with the loading overlay still showing and the
+    // button disabled. Reset that state so a new file can be analyzed.
+    window.addEventListener('pageshow', () => {
+      overlay.classList.remove('show');
+      analyzeBtn.disabled = false;
+      analyzeBtn.textContent = '🔍 Analyze File';
+    });
+  </script>
+</body>
+</html>

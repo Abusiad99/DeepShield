@@ -1,0 +1,28 @@
+# Normalise line endings in the repository; check out with the platform default.
+* text=auto
+
+# PowerShell scripts are friendliest with CRLF on Windows.
+*.ps1 text eol=crlf
+
+# Trained model artifacts must stay BYTE-IDENTICAL: their SHA-256 checksums
+# are recorded in models/model_manifest.json and verified at start-up. On
+# Windows, preprocessing.json / model_manifest.json are written with CRLF line
+# endings; without this rule Git would convert them to LF and every clone on
+# Linux/macOS/Docker would fail the checksum check. (Must be in place BEFORE
+# the first `git add` of models/.)
+models/** -text
+
+# Other binaries must never be altered by Git.
+*.keras binary
+*.h5 binary
+*.npz binary
+*.joblib binary
+*.png binary
+*.db binary
+*.zip binary
+
+# Git LFS is NOT required for the default model (< 2 MB). If a retrained
+# model file grows beyond ~50 MB, run scripts\enable_git_lfs.ps1, which adds
+# lines like these:
+#   models/*.keras filter=lfs diff=lfs merge=lfs -text
+#   models/*.h5 filter=lfs diff=lfs merge=lfs -text

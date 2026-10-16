@@ -1,0 +1,8 @@
+# Optional: live / pcap traffic capture for `python -m src.live`.
+#   pip install -r requirements-live.txt
+# Windows: also install Npcap (https://npcap.com) and run the terminal as
+# Administrator for live capture. Not needed for training, uploads or the
+# dashboard.
+-r requirements.txt
+cicflowmeter==0.2.0      # flow assembly + CIC-IDS-2017-style features (Python port of CICFlowMeter)
+scapy>=2.6,<3.0          # src/live.py bridges cicflowmeter to scapy >= 2.6's session API

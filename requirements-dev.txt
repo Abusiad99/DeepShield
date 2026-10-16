@@ -1,0 +1,5 @@
+# Development / testing dependencies (includes the runtime requirements).
+#   pip install -r requirements-dev.txt
+#   pytest
+-r requirements.txt
+pytest>=8.0

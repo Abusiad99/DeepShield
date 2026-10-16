@@ -1,0 +1,33 @@
+# DeepShield runtime dependencies
+# ------------------------------------------------------------------------
+# Supported Python versions: 3.11 and 3.12 (64-bit).
+#   * TensorFlow 2.16 has no wheels for Python 3.13+.
+#   * Keras 3.15 (used to save and load trained models) requires
+#     Python >= 3.11.
+#
+# Versions are bounded so that `pip install -r requirements.txt` resolves
+# quickly and reproducibly. Without the protobuf / grpcio-status bounds,
+# pip spends 10+ minutes backtracking between TensorFlow 2.16 (needs
+# protobuf < 5) and the newest Google Cloud client libraries.
+# Tested together on Python 3.11 and 3.12 (see docs/AUDIT_REPORT.md).
+
+# --- AI / data stack ---
+tensorflow>=2.16.1,<2.17
+keras>=3.15.1,<3.16          # trained models are saved/loaded with this Keras version
+numpy>=1.26,<2.0             # TensorFlow 2.16 is built against NumPy 1.x
+pandas>=2.0,<3.0
+scikit-learn>=1.8.0,<1.9     # evaluation metrics (trained artifacts are JSON/Keras, not pickles)
+matplotlib>=3.7
+
+# --- Web app, dashboard, configuration ---
+Flask>=3.0,<4.0
+Werkzeug>=3.0,<4.0
+python-dotenv>=1.0
+streamlit>=1.50,<1.61        # dashboard.py uses width="stretch" (Streamlit >= 1.50)
+requests>=2.31               # Telegram alert provider
+psutil>=5.9                  # memory figures in evaluation reports
+
+# --- Cloud integration (optional at runtime; see README "Cloud Integration") ---
+firebase-admin>=6.5,<8.0
+protobuf>=4.25.3,<5.0        # compatible with TensorFlow 2.16 AND the Google Cloud libraries
+grpcio-status>=1.62,<1.63    # last grpcio-status series that supports protobuf 4.x

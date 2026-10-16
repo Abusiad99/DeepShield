@@ -1,0 +1,307 @@
+{
+  "decision_threshold": 0.5103781890869147,
+  "multiclass": {
+    "rows": 385505,
+    "accuracy": 0.9893542236806268,
+    "precision_macro": 0.688897802582215,
+    "recall_macro": 0.9678856650584294,
+    "f1_macro": 0.7493009851078511,
+    "precision_weighted": 0.994152470420258,
+    "recall_weighted": 0.9893542236806268,
+    "f1_weighted": 0.9912520811277027
+  },
+  "argmax_multiclass": {
+    "rows": 385505,
+    "accuracy": 0.9893464416803932,
+    "precision_macro": 0.6900149492320511,
+    "recall_macro": 0.9676037043491372,
+    "f1_macro": 0.7503106769487793,
+    "precision_weighted": 0.9941578925613307,
+    "recall_weighted": 0.9893464416803932,
+    "f1_weighted": 0.9912542938649245
+  },
+  "attack_vs_benign": {
+    "attack_rows": 53541,
+    "benign_rows": 331964,
+    "false_positive_rate": 0.011221096263450253,
+    "false_negative_rate": 0.005229637100539773,
+    "attack_detection_rate": 0.9947703628994602,
+    "roc_auc": 0.9994601429722101,
+    "pr_auc": 0.9966311502068645
+  },
+  "per_class": [
+    {
+      "class": "Normal",
+      "precision": 0.9991476900879401,
+      "recall": 0.9887789037365498,
+      "f1": 0.9939362557401175,
+      "support": 331964,
+      "roc_auc_ovr": 0.9994601484578483,
+      "pr_auc_ovr": 0.9999137204011256
+    },
+    {
+      "class": "DoS",
+      "precision": 0.9850397381954185,
+      "recall": 0.9837621913260013,
+      "f1": 0.9844005502634516,
+      "support": 19276,
+      "roc_auc_ovr": 0.9999340826403048,
+      "pr_auc_ovr": 0.9989457824118785
+    },
+    {
+      "class": "DDoS",
+      "precision": 0.997598515445912,
+      "recall": 0.9995078471045005,
+      "f1": 0.9985522685678385,
+      "support": 18287,
+      "roc_auc_ovr": 0.9999993735216226,
+      "pr_auc_ovr": 0.9999886961661232
+    },
+    {
+      "class": "PortScan",
+      "precision": 0.9385262867393405,
+      "recall": 0.9988251707173801,
+      "f1": 0.9677373457119482,
+      "support": 13619,
+      "roc_auc_ovr": 0.9994910394209524,
+      "pr_auc_ovr": 0.9805735556745269
+    },
+    {
+      "class": "Brute Force",
+      "precision": 0.8661016949152542,
+      "recall": 0.9909502262443439,
+      "f1": 0.9243292131444076,
+      "support": 1547,
+      "roc_auc_ovr": 0.9995861464229788,
+      "pr_auc_ovr": 0.9920352756189863
+    },
+    {
+      "class": "Web Attack",
+      "precision": 0.38,
+      "recall": 0.9925373134328358,
+      "f1": 0.5495867768595041,
+      "support": 268,
+      "roc_auc_ovr": 0.999937129223689,
+      "pr_auc_ovr": 0.9491201154649429
+    },
+    {
+      "class": "Bot",
+      "precision": 0.21318954790543343,
+      "recall": 0.9553903345724907,
+      "f1": 0.34859274330281453,
+      "support": 538,
+      "roc_auc_ovr": 0.9991964695317919,
+      "pr_auc_ovr": 0.8126742202622446
+    },
+    {
+      "class": "Other",
+      "precision": 0.13157894736842105,
+      "recall": 0.8333333333333334,
+      "f1": 0.22727272727272727,
+      "support": 6,
+      "roc_auc_ovr": 0.9924941439536807,
+      "pr_auc_ovr": 0.5130505183021069
+    }
+  ],
+  "confusion_matrix": {
+    "labels": [
+      "Normal",
+      "DoS",
+      "DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot",
+      "Other"
+    ],
+    "matrix": [
+      [
+        328239,
+        271,
+        44,
+        836,
+        232,
+        413,
+        1897,
+        32
+      ],
+      [
+        243,
+        18963,
+        0,
+        54,
+        3,
+        13,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        18278,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        5,
+        4,
+        0,
+        13603,
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        0,
+        13,
+        0,
+        0,
+        1533,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        266,
+        0,
+        0
+      ],
+      [
+        24,
+        0,
+        0,
+        0,
+        0,
+        0,
+        514,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ]
+    ]
+  },
+  "weak_classes": [
+    {
+      "class": "Web Attack",
+      "f1": 0.5496,
+      "support": 268,
+      "reason": "F1 below 0.8"
+    },
+    {
+      "class": "Bot",
+      "f1": 0.3486,
+      "support": 538,
+      "reason": "F1 below 0.8"
+    },
+    {
+      "class": "Other",
+      "f1": 0.2273,
+      "support": 6,
+      "reason": "few test samples (<50)"
+    }
+  ],
+  "raw_label_detection": [
+    {
+      "raw_label": "BENIGN",
+      "mapped_class": "Normal",
+      "rows": 331964,
+      "flagged_as_attack": 0.011221096263450253,
+      "correct_class": 0.9887789037365498
+    },
+    {
+      "raw_label": "Bot",
+      "mapped_class": "Bot",
+      "rows": 538,
+      "flagged_as_attack": 0.9553903345724907,
+      "correct_class": 0.9553903345724907
+    },
+    {
+      "raw_label": "DDoS",
+      "mapped_class": "DDoS",
+      "rows": 18287,
+      "flagged_as_attack": 0.9996172144146115,
+      "correct_class": 0.9995078471045005
+    },
+    {
+      "raw_label": "DoS GoldenEye",
+      "mapped_class": "DoS",
+      "rows": 3060,
+      "flagged_as_attack": 0.9866013071895425,
+      "correct_class": 0.9866013071895425
+    },
+    {
+      "raw_label": "DoS Hulk",
+      "mapped_class": "DoS",
+      "rows": 15948,
+      "flagged_as_attack": 0.9873965387509406,
+      "correct_class": 0.983195385001254
+    },
+    {
+      "raw_label": "DoS slowloris",
+      "mapped_class": "DoS",
+      "rows": 268,
+      "flagged_as_attack": 0.996268656716418,
+      "correct_class": 0.9850746268656716
+    },
+    {
+      "raw_label": "FTP-Patator",
+      "mapped_class": "Brute Force",
+      "rows": 1090,
+      "flagged_as_attack": 1.0,
+      "correct_class": 0.9899082568807339
+    },
+    {
+      "raw_label": "Infiltration",
+      "mapped_class": "Other",
+      "rows": 6,
+      "flagged_as_attack": 0.8333333333333334,
+      "correct_class": 0.8333333333333334
+    },
+    {
+      "raw_label": "PortScan",
+      "mapped_class": "PortScan",
+      "rows": 13619,
+      "flagged_as_attack": 0.9996328658491813,
+      "correct_class": 0.9988251707173801
+    },
+    {
+      "raw_label": "SSH-Patator",
+      "mapped_class": "Brute Force",
+      "rows": 457,
+      "flagged_as_attack": 1.0,
+      "correct_class": 0.9934354485776805
+    },
+    {
+      "raw_label": "Web Attack \ufffd Brute Force",
+      "mapped_class": "Web Attack",
+      "rows": 268,
+      "flagged_as_attack": 1.0,
+      "correct_class": 0.9925373134328358
+    }
+  ],
+  "latency": {
+    "single_flow_ms": 60.37,
+    "batch_size": 4096,
+    "batch_flows_per_second": 19718.2,
+    "process_memory_mb": 2306.6
+  },
+  "model_version": "20261016-112005",
+  "generated_at": "2026-10-16T11:24:55+00:00"
+}

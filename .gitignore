@@ -1,0 +1,103 @@
+# ---------------------------------------------------------------------------
+# Secrets / local configuration -- never commit
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+credentials/
+*serviceAccount*.json
+*service-account*.json
+*firebase-credentials*.json
+*firestore-key*.json
+firebase-credentials.json
+*.pem
+*.key
+
+# ---------------------------------------------------------------------------
+# Dataset (CIC-IDS-2017 is ~1 GB of CSVs -- download it, never commit it)
+# ---------------------------------------------------------------------------
+# Everything under datasets/ is ignored except the CIC-IDS-2017 README/.gitkeep.
+datasets/*
+!datasets/CIC-IDS-2017/
+datasets/CIC-IDS-2017/*
+!datasets/CIC-IDS-2017/README.md
+!datasets/CIC-IDS-2017/.gitkeep
+# Old dataset location of earlier versions, archives and packet captures.
+data/
+*.zip
+*.7z
+*.rar
+*.gz
+*.pcap
+*.pcapng
+# Stray CSV / data exports in the project root (e.g. dataset excerpts made
+# for a demo). CSVs inside test_files/ and outputs/evaluation/ are not affected.
+/*.csv
+*.parquet
+*.feather
+*.pkl
+*.pickle
+
+# ---------------------------------------------------------------------------
+# Runtime state
+# ---------------------------------------------------------------------------
+database/*.db
+database/*.db-journal
+database/*.sqlite*
+logs/*
+!logs/.gitkeep
+*.log
+nohup.out
+
+# Training outputs.
+# COMMITTED (document the shipped model): outputs/metrics_report.txt,
+#   outputs/history.csv, outputs/training_accuracy.png, outputs/training_loss.png,
+#   outputs/evaluation/*.md|json|csv|png
+# IGNORED: outputs/samples/ (raw CIC-IDS-2017 rows - dataset content) and the
+#   duplicate top-level plot copies (identical to the ones in outputs/evaluation/).
+outputs/samples/
+outputs/*.png
+!outputs/training_accuracy.png
+!outputs/training_loss.png
+
+# ---------------------------------------------------------------------------
+# Trained model: the files in models/ ARE committed so a clone runs without
+# retraining (model.keras, model.weights.h5, preprocessing.json,
+# model_manifest.json, consistency_probe.npz). Only training scratch space
+# is ignored.
+# ---------------------------------------------------------------------------
+models/checkpoints/
+models/.staging-*/
+# Files of the OLD pre-2026 model format (13 features, pickles). The current
+# code never loads them; they must not be published next to the new model.
+models/*.joblib
+models/*.pkl
+
+# ---------------------------------------------------------------------------
+# Python / tooling
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+.ipynb_checkpoints/
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# Editors / OS
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
